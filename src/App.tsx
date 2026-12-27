@@ -1,27 +1,35 @@
+import { useEffect } from 'react';
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+import { useSelector } from 'react-redux';
+import { useAppDispatch } from './hooks/useDispatch';
+import { checkAuthAction } from './store/api-actions';
+import { RootState } from './store';
+import { AuthorizationStatus } from './const/const';
+
 import MainPage from './pages/MainPage/MainPage';
 import OfferPage from './pages/OfferPage/OfferPage';
 import FavouritesPage from './pages/FavouritesPage/FavouritesPage';
-import Login from './pages/LoginPage/LoginPage';
-import PrivatePath from './auth/PrivatePath';
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
-import { useEffect } from 'react';
-import { fetchOffersAction } from './store/api-actions';
-import { useSelector } from 'react-redux';
-import { RootState } from './store';
+import LoginPage from './pages/LoginPage/LoginPage';
+import PrivateRoute from './auth/PrivatePath';
 import Spinner from './components/Spinner/Spinner';
-import { useAppDispatch } from './hooks/useDispatch';
 
 function App(): JSX.Element {
   const dispatch = useAppDispatch();
   const isOffersDataLoading = useSelector(
     (state: RootState) => state.DATA.isOffersDataLoading,
   );
+  const authorizationStatus = useSelector(
+    (state: RootState) => state.DATA.authorizationStatus,
+  );
 
   useEffect(() => {
-    dispatch(fetchOffersAction());
+    dispatch(checkAuthAction());
   }, [dispatch]);
 
-  if (isOffersDataLoading) {
+  if (
+    isOffersDataLoading ||
+    authorizationStatus === AuthorizationStatus.Unknown
+  ) {
     return <Spinner />;
   }
 
@@ -29,13 +37,13 @@ function App(): JSX.Element {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<MainPage />} />
-        <Route path="/login" element={<Login />} />
+        <Route path="/login" element={<LoginPage />} />
         <Route
           path="/favorites"
           element={
-            <PrivatePath isAuthorized={true}>
+            <PrivateRoute>
               <FavouritesPage />
-            </PrivatePath>
+            </PrivateRoute>
           }
         />
         <Route path="/offer/:id" element={<OfferPage />} />

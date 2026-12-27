@@ -1,8 +1,11 @@
 import { createReducer } from '@reduxjs/toolkit';
 import { City, Offer } from '../types/offer';
-import { fetchOffersAction, fetchReviewsAction } from './api-actions';
+import { fetchOffersAction, fetchReviewsAction, checkAuthAction, loginAction  } from './api-actions';
 import { Review } from '../types/review';
-import { changeCity } from './action';
+import { changeCity, requireAuthorization } from './action';
+import { AuthorizationStatus } from '../const/const';
+import { UserData } from '../types/user';
+
 
 
 export type State = {
@@ -10,6 +13,8 @@ export type State = {
   offers: Offer[];
   reviews: Review[];
   isOffersDataLoading: boolean;
+  authorizationStatus: AuthorizationStatus;
+  userData: UserData | null;
 };
 
 const INITIAL_CITY: City = {
@@ -22,6 +27,8 @@ export const initialState: State = {
   offers: [],
   reviews: [],
   isOffersDataLoading: false,
+  authorizationStatus: AuthorizationStatus.Unknown,
+  userData: null,
 };
 
 export const reducer = createReducer(initialState, (builder) => {
@@ -41,5 +48,19 @@ export const reducer = createReducer(initialState, (builder) => {
     })
     .addCase(fetchReviewsAction.fulfilled, (state, action) => {
       state.reviews = action.payload;
+    })
+    .addCase(requireAuthorization, (state, action) => {
+      state.authorizationStatus = action.payload;
+    })
+    .addCase(checkAuthAction.fulfilled, (state, action) => {
+      state.authorizationStatus = AuthorizationStatus.Auth;
+      state.userData = action.payload;
+    })
+    .addCase(checkAuthAction.rejected, (state) => {
+      state.authorizationStatus = AuthorizationStatus.NoAuth;
+    })
+    .addCase(loginAction.fulfilled, (state, action) => {
+      state.authorizationStatus = AuthorizationStatus.Auth;
+      state.userData = action.payload;
     });
 });

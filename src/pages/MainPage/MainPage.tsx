@@ -1,13 +1,15 @@
 import { useState, useMemo } from 'react';
-import { Link } from 'react-router-dom';
-import OfferList from './OfferList';
-import Map from '../../components/Map';
-import { useSelector, useDispatch } from 'react-redux';
+import { useSelector } from 'react-redux';
+import { useAppDispatch } from '../../hooks/useDispatch';
 import { RootState } from '../../store';
 import { changeCity } from '../../store/action';
 import { City } from '../../types/offer';
+import OfferList from './OfferList';
+import Map from '../../components/Map';
 import PlacesSorting from '../../components/PlacesSorting';
 import { SortType } from '../../const/const';
+
+import Header from '../../components/Header/Header';
 
 const CITIES: City[] = [
   {
@@ -37,8 +39,7 @@ const CITIES: City[] = [
 ];
 
 function MainPage(): JSX.Element {
-  const dispatch = useDispatch();
-
+  const dispatch = useAppDispatch();
   const activeCity = useSelector((state: RootState) => state.DATA.city);
   const offers = useSelector((state: RootState) => state.DATA.offers);
 
@@ -52,7 +53,6 @@ function MainPage(): JSX.Element {
 
   const sortedOffers = useMemo(() => {
     const result = [...cityOffers];
-
     switch (sortType) {
       case SortType.PriceLowToHigh:
         result.sort((a, b) => a.price - b.price);
@@ -78,45 +78,7 @@ function MainPage(): JSX.Element {
 
   return (
     <div className="page page--gray page--main">
-      <header className="header">
-        <div className="container">
-          <div className="header__wrapper">
-            <div className="header__left">
-              <Link className="header__logo-link" to="/">
-                <img
-                  className="header__logo"
-                  src="img/logo.svg"
-                  alt="6 cities logo"
-                  width="81"
-                  height="41"
-                />
-              </Link>
-            </div>
-            <nav className="header__nav">
-              <ul className="header__nav-list">
-                <li className="header__nav-item user">
-                  <Link
-                    className="header__nav-link header__nav-link--profile"
-                    to="/favorites"
-                  >
-                    <div className="header__avatar-wrapper user__avatar-wrapper"></div>
-                    <span className="header__user-name user__name">
-                      Oliver.conner@gmail.com
-                    </span>
-                    <span className="header__favorite-count">3</span>
-                  </Link>
-                </li>
-                <li className="header__nav-item">
-                  <Link className="header__nav-link" to="/login">
-                    <span className="header__signout">Sign out</span>
-                  </Link>
-                </li>
-              </ul>
-            </nav>
-          </div>
-        </div>
-      </header>
-
+      <Header />
       <main className="page__main page__main--index">
         <h1 className="visually-hidden">Cities</h1>
 
@@ -132,7 +94,7 @@ function MainPage(): JSX.Element {
                     href="#"
                     onClick={(evt) => {
                       evt.preventDefault();
-                      handleCityChange(city);
+                      handleCityChange(city); // Вызываем обычную функцию, а не хук
                     }}
                   >
                     <span>{city.name}</span>
@@ -150,10 +112,12 @@ function MainPage(): JSX.Element {
               <b className="places__found">
                 {sortedOffers.length} places to stay in {activeCity.name}
               </b>
+
               <PlacesSorting
                 currentSortType={sortType}
                 onSortTypeChange={setSortType}
               />
+
               <OfferList
                 offers={sortedOffers}
                 onCardHover={setActiveOfferId}
