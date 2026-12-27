@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { Offer } from '../../mocks/offers';
 import { Review } from '../../mocks/reviews';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../store';
