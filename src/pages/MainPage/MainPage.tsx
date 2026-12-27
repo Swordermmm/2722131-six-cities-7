@@ -5,15 +5,42 @@ import Map from '../../components/Map';
 import { useSelector, useDispatch } from 'react-redux';
 import { RootState } from '../../store';
 import { changeCity } from '../../store/action';
-import { City, CITIES } from '../../mocks/offers';
+import { City } from '../../types/offer';
 import PlacesSorting from '../../components/PlacesSorting';
 import { SortType } from '../../const/const';
+
+const CITIES: City[] = [
+  {
+    name: 'Paris',
+    location: { latitude: 48.85661, longitude: 2.351499, zoom: 12 },
+  },
+  {
+    name: 'Cologne',
+    location: { latitude: 50.938361, longitude: 6.959974, zoom: 12 },
+  },
+  {
+    name: 'Brussels',
+    location: { latitude: 50.846557, longitude: 4.351697, zoom: 12 },
+  },
+  {
+    name: 'Amsterdam',
+    location: { latitude: 52.37454, longitude: 4.897976, zoom: 12 },
+  },
+  {
+    name: 'Hamburg',
+    location: { latitude: 53.57532, longitude: 10.01534, zoom: 12 },
+  },
+  {
+    name: 'Dusseldorf',
+    location: { latitude: 51.225402, longitude: 6.776314, zoom: 12 },
+  },
+];
 
 function MainPage(): JSX.Element {
   const dispatch = useDispatch();
 
-  const activeCity = useSelector((state: RootState) => state.OFFER.city);
-  const offers = useSelector((state: RootState) => state.OFFER.offers);
+  const activeCity = useSelector((state: RootState) => state.DATA.city);
+  const offers = useSelector((state: RootState) => state.DATA.offers);
 
   const [activeOfferId, setActiveOfferId] = useState<string | null>(null);
   const [sortType, setSortType] = useState<SortType>(SortType.Popular);
@@ -44,7 +71,7 @@ function MainPage(): JSX.Element {
   }, [cityOffers, sortType]);
 
   const handleCityChange = (city: City) => {
-    dispatch(changeCity({ city }));
+    dispatch(changeCity(city));
     setActiveOfferId(null);
     setSortType(SortType.Popular);
   };

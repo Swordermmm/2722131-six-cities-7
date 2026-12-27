@@ -4,7 +4,7 @@ import { RootState } from '../../store';
 import { Offer } from '../../mocks/offers';
 
 function FavouritesPage(): JSX.Element {
-  const offers = useSelector((state: RootState) => state.OFFER.offers);
+  const offers = useSelector((state: RootState) => state.DATA.offers);
   const favoriteOffers = offers.filter((offer) => offer.isFavorite);
 
   const groupedOffers = favoriteOffers.reduce<Record<string, Offer[]>>(

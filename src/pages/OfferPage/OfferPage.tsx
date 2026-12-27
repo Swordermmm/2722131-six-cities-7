@@ -1,16 +1,13 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { Review } from '../../mocks/reviews';
 import { useSelector } from 'react-redux';
+import { useAppDispatch } from '../../hooks/useDispatch';
+import { fetchReviewsAction } from '../../store/api-actions';
 import { RootState } from '../../store';
 import OfferList from '../MainPage/OfferList';
 import ReviewList from '../../components/ReviewList';
 import ReviewForm from './ReviewForm';
 import Map from '../../components/Map';
-
-type OfferPageProps = {
-  reviews: Review[];
-};
 
 const OFFER_TYPE_MAP: Record<string, string> = {
   apartment: 'Apartment',
@@ -19,16 +16,26 @@ const OFFER_TYPE_MAP: Record<string, string> = {
   hotel: 'Hotel',
 };
 
-function OfferPage({ reviews }: OfferPageProps): JSX.Element {
+function OfferPage(): JSX.Element {
   const { id } = useParams<{ id: string }>();
+  const dispatch = useAppDispatch();
+
   const [activeOfferId, setActiveOfferId] = useState<string | null>(null);
-  const offers = useSelector((state: RootState) => state.OFFER.offers);
+  const offers = useSelector((state: RootState) => state.DATA.offers);
+  const reviews = useSelector((state: RootState) => state.DATA.reviews);
 
   const currentOffer = offers.find((offer) => offer.id === id);
+
   const nearOffers = useMemo(
     () => offers.filter((offer) => offer.id !== id).slice(0, 3),
     [offers, id],
   );
+
+  useEffect(() => {
+    if (id) {
+      dispatch(fetchReviewsAction(id));
+    }
+  }, [id, dispatch]);
 
   const handleReviewSubmit = (data: { rating: number; review: string }) => {
     console.log('Отправка отзыва:', data);
@@ -43,7 +50,7 @@ function OfferPage({ reviews }: OfferPageProps): JSX.Element {
     );
   }
 
-  const galleryImages = currentOffer.images.slice(0, 6);
+  const galleryImages = currentOffer.images?.slice(0, 6) ?? [];
 
   return (
     <div className="page">
@@ -162,7 +169,7 @@ function OfferPage({ reviews }: OfferPageProps): JSX.Element {
               <div className="offer__inside">
                 <h2 className="offer__inside-title">What&apos;s inside</h2>
                 <ul className="offer__inside-list">
-                  {currentOffer.goods.map((good) => (
+                  {currentOffer.goods?.map((good) => (
                     <li key={good} className="offer__inside-item">
                       {good}
                     </li>
@@ -175,23 +182,26 @@ function OfferPage({ reviews }: OfferPageProps): JSX.Element {
                 <div className="offer__host-user user">
                   <div
                     className={`offer__avatar-wrapper user__avatar-wrapper${
-                      currentOffer.host.isPro
+                      currentOffer.host?.isPro
                         ? ' offer__avatar-wrapper--pro'
                         : ''
                     }`}
                   >
                     <img
                       className="offer__avatar user__avatar"
-                      src={currentOffer.host.avatarUrl}
+                      src={
+                        currentOffer.host?.avatarUrl ||
+                        'img/avatar-angelina.jpg'
+                      }
                       width="74"
                       height="74"
                       alt="Host avatar"
                     />
                   </div>
                   <span className="offer__user-name">
-                    {currentOffer.host.name}
+                    {currentOffer.host?.name || 'Unknown host'}
                   </span>
-                  {currentOffer.host.isPro && (
+                  {currentOffer.host?.isPro && (
                     <span className="offer__user-status">Pro</span>
                   )}
                 </div>
