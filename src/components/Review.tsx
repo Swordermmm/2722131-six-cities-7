@@ -1,4 +1,4 @@
-import { Review as ReviewType } from '../mocks/reviews';
+import { Review as ReviewType } from '../types/review';
 
 type ReviewProps = {
   review: ReviewType;

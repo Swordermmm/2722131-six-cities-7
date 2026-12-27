@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import Review from './Review';
-import { Review as ReviewType } from '../mocks/reviews';
+import { Review as ReviewType } from '../types/review';
 
 type ReviewListProps = {
   reviews: ReviewType[];

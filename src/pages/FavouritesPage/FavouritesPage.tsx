@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../store';
-import { Offer } from '../../mocks/offers';
+import { Offer } from '../../types/offer';
 
 function FavouritesPage(): JSX.Element {
   const offers = useSelector((state: RootState) => state.DATA.offers);

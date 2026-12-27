@@ -1,4 +1,4 @@
-import { City } from '../mocks/offers';
+import { City } from '../types/offer';
 
 type CityListProps = {
   cities: City[];

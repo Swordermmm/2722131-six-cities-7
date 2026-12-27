@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef } from 'react';
 import { Map, TileLayer } from 'leaflet';
-import { City } from '../mocks/offers';
+import { City } from '../types/offer';
 
 type UseMapProps = {
   mapRef: React.RefObject<HTMLElement | null>;
