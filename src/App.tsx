@@ -4,6 +4,7 @@ import FavouritesPage from './pages/FavouritesPage/FavouritesPage';
 import Login from './pages/LoginPage/LoginPage';
 import PrivatePath from './auth/PrivatePath';
 import { Offer } from './mocks/offers';
+import { reviews } from './mocks/reviews';
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 
 type AppProps = {
@@ -26,7 +27,10 @@ function App({ offers }: AppProps): JSX.Element {
             </PrivatePath>
           }
         />
-        <Route path="/offer/:id" element={<OfferPage />} />
+        <Route
+          path="/offer/:id"
+          element={<OfferPage offers={offers} reviews={reviews} />}
+        />
         <Route
           path="*"
           element={

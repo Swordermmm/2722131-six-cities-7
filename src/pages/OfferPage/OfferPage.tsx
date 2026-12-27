@@ -1,10 +1,49 @@
-import { Link } from 'react-router-dom';
+import { useMemo, useState } from 'react';
+import { useParams, Link } from 'react-router-dom';
+import { Offer } from '../../mocks/offers';
+import { Review } from '../../mocks/reviews';
+import OfferList from '../MainPage/OfferList';
+import ReviewList from '../../components/ReviewList';
 import ReviewForm from './ReviewForm';
+import Map from '../../components/Map';
 
-function OfferPage(): JSX.Element {
+type OfferPageProps = {
+  offers: Offer[];
+  reviews: Review[];
+};
+
+const OFFER_TYPE_MAP: Record<string, string> = {
+  apartment: 'Apartment',
+  room: 'Room',
+  house: 'House',
+  hotel: 'Hotel',
+};
+
+function OfferPage({ offers, reviews }: OfferPageProps): JSX.Element {
+  const { id } = useParams<{ id: string }>();
+  const [activeOfferId, setActiveOfferId] = useState<string | null>(null);
+
+  const currentOffer = offers.find((offer) => offer.id === id);
+
+  const nearOffers = useMemo(
+    () => offers.filter((offer) => offer.id !== id).slice(0, 3),
+    [offers, id],
+  );
+
   const handleReviewSubmit = (data: { rating: number; review: string }) => {
-    data.rating = data.rating - 1 + 1;
+    console.log('Отправка отзыва:', data);
   };
+
+  if (!currentOffer) {
+    return (
+      <div className="page">
+        <h1>Offer not found</h1>
+        <Link to="/">Go to main page</Link>
+      </div>
+    );
+  }
+
+  const galleryImages = currentOffer.images.slice(0, 6);
 
   return (
     <div className="page">
@@ -49,136 +88,150 @@ function OfferPage(): JSX.Element {
 
       <main className="page__main page__main--offer">
         <section className="offer">
+          {/* Галерея */}
           <div className="offer__gallery-container container">
             <div className="offer__gallery">
-              <div className="offer__image-wrapper">
-                <img
-                  className="offer__image"
-                  src="img/room.jpg"
-                  alt="Photo studio"
-                />
-              </div>
-              <div className="offer__image-wrapper">
-                <img
-                  className="offer__image"
-                  src="img/apartment-01.jpg"
-                  alt="Photo studio"
-                />
-              </div>
+              {galleryImages.map((image, index) => (
+                <div key={index} className="offer__image-wrapper">
+                  <img
+                    className="offer__image"
+                    src={image}
+                    alt="Photo studio"
+                  />
+                </div>
+              ))}
             </div>
           </div>
+
           <div className="offer__container container">
             <div className="offer__wrapper">
-              <div className="offer__mark">
-                <span>Premium</span>
-              </div>
+              {currentOffer.isPremium && (
+                <div className="offer__mark">
+                  <span>Premium</span>
+                </div>
+              )}
+
               <div className="offer__name-wrapper">
-                <h1 className="offer__name">
-                  Beautiful &amp; luxurious studio at great location
-                </h1>
-                <button className="offer__bookmark-button button" type="button">
+                <h1 className="offer__name">{currentOffer.title}</h1>
+                <button
+                  className={`offer__bookmark-button button${
+                    currentOffer.isFavorite
+                      ? ' offer__bookmark-button--active'
+                      : ''
+                  }`}
+                  type="button"
+                >
                   <svg className="offer__bookmark-icon" width="31" height="33">
                     <use xlinkHref="#icon-bookmark"></use>
                   </svg>
                   <span className="visually-hidden">To bookmarks</span>
                 </button>
               </div>
+
               <div className="offer__rating rating">
                 <div className="offer__stars rating__stars">
-                  <span style={{ width: '80%' }}></span>
+                  <span
+                    style={{
+                      width: `${Math.round(currentOffer.rating) * 20}%`,
+                    }}
+                  ></span>
                   <span className="visually-hidden">Rating</span>
                 </div>
-                <span className="offer__rating-value rating__value">4.8</span>
+                <span className="offer__rating-value rating__value">
+                  {currentOffer.rating}
+                </span>
               </div>
+
               <ul className="offer__features">
                 <li className="offer__feature offer__feature--entire">
-                  Apartment
+                  {OFFER_TYPE_MAP[currentOffer.type]}
                 </li>
                 <li className="offer__feature offer__feature--bedrooms">
-                  3 Bedrooms
+                  {currentOffer.bedrooms}{' '}
+                  {currentOffer.bedrooms === 1 ? 'Bedroom' : 'Bedrooms'}
                 </li>
                 <li className="offer__feature offer__feature--adults">
-                  Max 4 adults
+                  Max {currentOffer.maxAdults}{' '}
+                  {currentOffer.maxAdults === 1 ? 'adult' : 'adults'}
                 </li>
               </ul>
+
               <div className="offer__price">
-                <b className="offer__price-value">&euro;120</b>
+                <b className="offer__price-value">&euro;{currentOffer.price}</b>
                 <span className="offer__price-text">&nbsp;night</span>
               </div>
+
               <div className="offer__inside">
                 <h2 className="offer__inside-title">What&apos;s inside</h2>
                 <ul className="offer__inside-list">
-                  <li className="offer__inside-item">Wi-Fi</li>
-                  <li className="offer__inside-item">Washing machine</li>
-                  <li className="offer__inside-item">Towels</li>
-                  <li className="offer__inside-item">Heating</li>
+                  {currentOffer.goods.map((good) => (
+                    <li key={good} className="offer__inside-item">
+                      {good}
+                    </li>
+                  ))}
                 </ul>
               </div>
+
               <div className="offer__host">
                 <h2 className="offer__host-title">Meet the host</h2>
                 <div className="offer__host-user user">
-                  <div className="offer__avatar-wrapper offer__avatar-wrapper--pro user__avatar-wrapper">
+                  <div
+                    className={`offer__avatar-wrapper user__avatar-wrapper${
+                      currentOffer.host.isPro
+                        ? ' offer__avatar-wrapper--pro'
+                        : ''
+                    }`}
+                  >
                     <img
                       className="offer__avatar user__avatar"
-                      src="img/avatar-angelina.jpg"
+                      src={currentOffer.host.avatarUrl}
                       width="74"
                       height="74"
                       alt="Host avatar"
                     />
                   </div>
-                  <span className="offer__user-name">Angelina</span>
-                  <span className="offer__user-status">Pro</span>
+                  <span className="offer__user-name">
+                    {currentOffer.host.name}
+                  </span>
+                  {currentOffer.host.isPro && (
+                    <span className="offer__user-status">Pro</span>
+                  )}
                 </div>
                 <div className="offer__description">
-                  <p className="offer__text">
-                    A quiet cozy and picturesque that hides behind a a river by
-                    the unique lightness of Amsterdam.
-                  </p>
+                  <p className="offer__text">{currentOffer.description}</p>
                 </div>
               </div>
 
-              <section className="offer__reviews reviews">
-                <h2 className="reviews__title">
-                  Reviews &middot; <span className="reviews__amount">1</span>
-                </h2>
-                <ul className="reviews__list">
-                  <li className="reviews__item">
-                    <div className="reviews__user user">
-                      <div className="reviews__avatar-wrapper user__avatar-wrapper">
-                        <img
-                          className="reviews__avatar user__avatar"
-                          src="img/avatar-max.jpg"
-                          width="54"
-                          height="54"
-                          alt="Reviews avatar"
-                        />
-                      </div>
-                      <span className="reviews__user-name">Max</span>
-                    </div>
-                    <div className="reviews__info">
-                      <div className="reviews__rating rating">
-                        <div className="reviews__stars rating__stars">
-                          <span style={{ width: '80%' }}></span>
-                          <span className="visually-hidden">Rating</span>
-                        </div>
-                      </div>
-                      <p className="reviews__text">
-                        A quiet cozy and picturesque that hides behind a a river
-                        by the unique lightness of Amsterdam.
-                      </p>
-                      <time className="reviews__time" dateTime="2019-04-24">
-                        April 2019
-                      </time>
-                    </div>
-                  </li>
-                </ul>
-
-                <ReviewForm onSubmit={handleReviewSubmit} />
-              </section>
+              <ReviewList reviews={reviews} />
+              <ReviewForm onSubmit={handleReviewSubmit} />
             </div>
           </div>
-          <section className="offer__map map"></section>
+
+          <section className="offer__map map">
+            <Map
+              city={currentOffer.city}
+              offers={[currentOffer, ...nearOffers]}
+              activeOfferId={activeOfferId}
+              className="offer__map"
+            />
+          </section>
         </section>
+
+        <div className="container">
+          <section className="near-places places">
+            <h2 className="near-places__title">
+              Other places in the neighbourhood
+            </h2>
+            <OfferList
+              offers={nearOffers}
+              className="near-places__list places__list"
+              cardClassName="near-places__card place-card"
+              imageWrapperClassName="near-places__image-wrapper place-card__image-wrapper"
+              onCardHover={setActiveOfferId}
+              onCardLeave={() => setActiveOfferId(null)}
+            />
+          </section>
+        </div>
       </main>
     </div>
   );
