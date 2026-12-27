@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Icon, Marker, layerGroup } from 'leaflet';
 import useMap from '../hooks/useMap';
 import { City, Offer } from '../mocks/offers';
+import { URL_MARKER_DEFAULT, URL_MARKER_CURRENT } from '../const/const';
 import 'leaflet/dist/leaflet.css';
 
 type MapProps = {
@@ -11,9 +12,6 @@ type MapProps = {
   className?: string;
 };
 
-const URL_MARKER_DEFAULT = 'img/pin.svg';
-const URL_MARKER_ACTIVE = 'img/pin-active.svg';
-
 const defaultCustomIcon = new Icon({
   iconUrl: URL_MARKER_DEFAULT,
   iconSize: [40, 40],
@@ -21,7 +19,7 @@ const defaultCustomIcon = new Icon({
 });
 
 const currentCustomIcon = new Icon({
-  iconUrl: URL_MARKER_ACTIVE,
+  iconUrl: URL_MARKER_CURRENT,
   iconSize: [40, 40],
   iconAnchor: [20, 40],
 });
