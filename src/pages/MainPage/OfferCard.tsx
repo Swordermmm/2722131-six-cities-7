@@ -5,6 +5,8 @@ type OfferCardProps = {
   offer: Offer;
   onMouseEnter?: (id: string) => void;
   onMouseLeave?: () => void;
+  className?: string;
+  imageWrapperClassName?: string;
 };
 
 const OFFER_TYPE_MAP: Record<string, string> = {
@@ -18,6 +20,8 @@ function OfferCard({
   offer,
   onMouseEnter,
   onMouseLeave,
+  className = 'cities__card place-card',
+  imageWrapperClassName = 'cities__image-wrapper place-card__image-wrapper',
 }: OfferCardProps): JSX.Element {
   const {
     id,
@@ -42,7 +46,7 @@ function OfferCard({
 
   return (
     <article
-      className="cities__card place-card"
+      className={className}
       onMouseEnter={() => onMouseEnter?.(id)}
       onMouseLeave={() => onMouseLeave?.()}
     >
@@ -51,7 +55,7 @@ function OfferCard({
           <span>Premium</span>
         </div>
       )}
-      <div className="cities__image-wrapper place-card__image-wrapper">
+      <div className={imageWrapperClassName}>
         <Link to={`/offer/${id}`}>
           <img
             className="place-card__image"
