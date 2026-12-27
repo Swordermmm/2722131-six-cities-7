@@ -2,13 +2,14 @@ import { useMemo, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Offer } from '../../mocks/offers';
 import { Review } from '../../mocks/reviews';
+import { useSelector } from 'react-redux';
+import { RootState } from '../../store';
 import OfferList from '../MainPage/OfferList';
 import ReviewList from '../../components/ReviewList';
 import ReviewForm from './ReviewForm';
 import Map from '../../components/Map';
 
 type OfferPageProps = {
-  offers: Offer[];
   reviews: Review[];
 };
 
@@ -19,12 +20,12 @@ const OFFER_TYPE_MAP: Record<string, string> = {
   hotel: 'Hotel',
 };
 
-function OfferPage({ offers, reviews }: OfferPageProps): JSX.Element {
+function OfferPage({ reviews }: OfferPageProps): JSX.Element {
   const { id } = useParams<{ id: string }>();
   const [activeOfferId, setActiveOfferId] = useState<string | null>(null);
+  const offers = useSelector((state: RootState) => state.OFFER.offers);
 
   const currentOffer = offers.find((offer) => offer.id === id);
-
   const nearOffers = useMemo(
     () => offers.filter((offer) => offer.id !== id).slice(0, 3),
     [offers, id],
@@ -88,7 +89,6 @@ function OfferPage({ offers, reviews }: OfferPageProps): JSX.Element {
 
       <main className="page__main page__main--offer">
         <section className="offer">
-          {/* Галерея */}
           <div className="offer__gallery-container container">
             <div className="offer__gallery">
               {galleryImages.map((image, index) => (
@@ -110,7 +110,6 @@ function OfferPage({ offers, reviews }: OfferPageProps): JSX.Element {
                   <span>Premium</span>
                 </div>
               )}
-
               <div className="offer__name-wrapper">
                 <h1 className="offer__name">{currentOffer.title}</h1>
                 <button

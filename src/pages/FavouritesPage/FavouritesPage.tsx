@@ -1,15 +1,15 @@
 import { Link } from 'react-router-dom';
+import { useSelector } from 'react-redux';
+import { RootState } from '../../store';
 import { Offer } from '../../mocks/offers';
 
-type FavouritesPageProps = {
-  offers: Offer[];
-};
-
-function FavouritesPage({ offers }: FavouritesPageProps): JSX.Element {
+function FavouritesPage(): JSX.Element {
+  const offers = useSelector((state: RootState) => state.OFFER.offers);
   const favoriteOffers = offers.filter((offer) => offer.isFavorite);
+
   const groupedOffers = favoriteOffers.reduce<Record<string, Offer[]>>(
     (acc, offer) => {
-      const cityName = offer.city;
+      const cityName = offer.city.name;
       if (!acc[cityName]) {
         acc[cityName] = [];
       }

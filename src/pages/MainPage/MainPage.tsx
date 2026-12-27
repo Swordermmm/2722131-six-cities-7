@@ -1,17 +1,28 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Offer } from '../../mocks/offers';
 import OfferList from './OfferList';
 import Map from '../../components/Map';
+import { useSelector, useDispatch } from 'react-redux';
+import { RootState } from '../../store';
+import { changeCity } from '../../store/action';
+import { City, CITIES } from '../../mocks/offers';
 
-type MainPageProps = {
-  offers: Offer[];
-};
+function MainPage(): JSX.Element {
+  const dispatch = useDispatch();
 
-function MainPage({ offers }: MainPageProps): JSX.Element {
+  const activeCity = useSelector((state: RootState) => state.OFFER.city);
+  const offers = useSelector((state: RootState) => state.OFFER.offers);
+
   const [activeOfferId, setActiveOfferId] = useState<string | null>(null);
 
-  const city = offers[0]?.city;
+  const cityOffers = offers.filter(
+    (offer) => offer.city.name === activeCity.name,
+  );
+
+  const handleCityChange = (city: City) => {
+    dispatch(changeCity({ city }));
+    setActiveOfferId(null);
+  };
 
   return (
     <div className="page page--gray page--main">
@@ -59,36 +70,22 @@ function MainPage({ offers }: MainPageProps): JSX.Element {
         <div className="tabs">
           <section className="locations container">
             <ul className="locations__list tabs__list">
-              <li className="locations__item">
-                <a className="locations__item-link tabs__item" href="#">
-                  <span>Paris</span>
-                </a>
-              </li>
-              <li className="locations__item">
-                <a className="locations__item-link tabs__item" href="#">
-                  <span>Cologne</span>
-                </a>
-              </li>
-              <li className="locations__item">
-                <a className="locations__item-link tabs__item" href="#">
-                  <span>Brussels</span>
-                </a>
-              </li>
-              <li className="locations__item">
-                <a className="locations__item-link tabs__item tabs__item--active">
-                  <span>Amsterdam</span>
-                </a>
-              </li>
-              <li className="locations__item">
-                <a className="locations__item-link tabs__item" href="#">
-                  <span>Hamburg</span>
-                </a>
-              </li>
-              <li className="locations__item">
-                <a className="locations__item-link tabs__item" href="#">
-                  <span>Dusseldorf</span>
-                </a>
-              </li>
+              {CITIES.map((city) => (
+                <li key={city.name} className="locations__item">
+                  <a
+                    className={`locations__item-link tabs__item${
+                      activeCity.name === city.name ? ' tabs__item--active' : ''
+                    }`}
+                    href="#"
+                    onClick={(evt) => {
+                      evt.preventDefault();
+                      handleCityChange(city);
+                    }}
+                  >
+                    <span>{city.name}</span>
+                  </a>
+                </li>
+              ))}
             </ul>
           </section>
         </div>
@@ -98,7 +95,7 @@ function MainPage({ offers }: MainPageProps): JSX.Element {
             <section className="cities__places places">
               <h2 className="visually-hidden">Places</h2>
               <b className="places__found">
-                {offers.length} places to stay in Amsterdam
+                {cityOffers.length} places to stay in {activeCity.name}
               </b>
               <form className="places__sorting" action="#" method="get">
                 <span className="places__sorting-caption">Sort by</span>
@@ -128,20 +125,18 @@ function MainPage({ offers }: MainPageProps): JSX.Element {
               </form>
 
               <OfferList
-                offers={offers}
+                offers={cityOffers}
                 onCardHover={setActiveOfferId}
                 onCardLeave={() => setActiveOfferId(null)}
               />
             </section>
 
             <div className="cities__right-section">
-              {city && (
-                <Map
-                  city={city}
-                  offers={offers}
-                  activeOfferId={activeOfferId}
-                />
-              )}
+              <Map
+                city={activeCity}
+                offers={cityOffers}
+                activeOfferId={activeOfferId}
+              />
             </div>
           </div>
         </div>

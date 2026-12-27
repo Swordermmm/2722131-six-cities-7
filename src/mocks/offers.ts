@@ -36,10 +36,44 @@ export type Offer = {
     previewImage: string;
 };
 
+const PARIS_CITY: City = {
+  name: 'Paris',
+  location: { latitude: 48.85661, longitude: 2.351499, zoom: 12 },
+};
+
+const COLOGNE_CITY: City = {
+  name: 'Cologne',
+  location: { latitude: 50.938361, longitude: 6.959974, zoom: 12 },
+};
+
+const BRUSSELS_CITY: City = {
+  name: 'Brussels',
+  location: { latitude: 50.846557, longitude: 4.351697, zoom: 12 },
+};
+
 const AMSTERDAM_CITY: City = {
   name: 'Amsterdam',
   location: { latitude: 52.37454, longitude: 4.897976, zoom: 12 },
 };
+
+const HAMBURG_CITY: City = {
+  name: 'Hamburg',
+  location: { latitude: 53.57532, longitude: 10.01534, zoom: 12 },
+};
+
+const DUSSELDORF_CITY: City = {
+  name: 'Dusseldorf',
+  location: { latitude: 51.225402, longitude: 6.776314, zoom: 12 },
+};
+
+export const CITIES: City[] = [
+  BRUSSELS_CITY,
+  PARIS_CITY,
+  COLOGNE_CITY,
+  AMSTERDAM_CITY,
+  HAMBURG_CITY,
+  DUSSELDORF_CITY,
+]
 
 export const offers: Offer[] = [
   {
@@ -73,32 +107,6 @@ export const offers: Offer[] = [
   },
   {
     id: '2',
-    title: 'Wood and stone place',
-    type: 'room',
-    price: 80,
-    previewImage: 'img/room.jpg',
-    isFavorite: true,
-    isPremium: false,
-    rating: 3.1,
-    city: AMSTERDAM_CITY,
-    location: { latitude: 52.3609553943508, longitude: 4.85309666406198, zoom: 16 },
-    description: 'Peaceful room in a shared apartment near the city center. Great for solo travelers on a budget.',
-    bedrooms: 1,
-    goods: ['Wi-Fi', 'Heating'],
-    host: {
-      name: 'Max Power',
-      avatarUrl: 'img/avatar-max.jpg',
-      isPro: false,
-    },
-    images: [
-      'img/room.jpg',
-      'img/apartment-02.jpg',
-      'img/apartment-03.jpg',
-    ],
-    maxAdults: 1,
-  },
-  {
-    id: '3',
     title: 'Canal View Prinsengracht',
     type: 'apartment',
     price: 132,
@@ -123,34 +131,95 @@ export const offers: Offer[] = [
       'img/house.jpg',
     ],
     maxAdults: 4,
-  }
+  },
+  {
+    id: '3',
+    title: 'Wood and stone place',
+    type: 'room',
+    price: 80,
+    previewImage: 'img/room.jpg',
+    city: COLOGNE_CITY,
+    location: { latitude: 50.950361, longitude: 6.961974, zoom: 16 },
+    isFavorite: true,
+    isPremium: false,
+    rating: 4.2,
+    description: 'Peaceful room in a shared apartment near the city center.',
+    bedrooms: 1,
+    goods: ['Wi-Fi', 'Towels'],
+    host: { name: 'Max Power', avatarUrl: 'img/avatar-max.jpg', isPro: false },
+    images: ['img/room.jpg'],
+    maxAdults: 1,
+  },
+  {
+    id: '4',
+    title: 'Nice, cozy, warm big bed apartment',
+    type: 'house',
+    price: 180,
+    previewImage: 'img/apartment-03.jpg',
+    city: PARIS_CITY,
+    location: { latitude: 48.86861, longitude: 2.342499, zoom: 16 },
+    isFavorite: false,
+    isPremium: true,
+    rating: 4.9,
+    description: 'A spacious house perfect for a family vacation in Paris.',
+    bedrooms: 3,
+    goods: ['Heating', 'Wi-Fi', 'Washer', 'Towels', 'Fridge'],
+    host: { name: 'Jean Dupont', avatarUrl: 'img/avatar-jean.jpg', isPro: true },
+    images: ['img/apartment-03.jpg', 'img/house.jpg'],
+    maxAdults: 6,
+  },
+  {
+    id: '5',
+    title: 'Loft in Brussels center',
+    type: 'apartment',
+    price: 150,
+    previewImage: 'img/apartment-01.jpg',
+    city: BRUSSELS_CITY,
+    location: { latitude: 50.846557, longitude: 4.361697, zoom: 16 },
+    isFavorite: false,
+    isPremium: true,
+    rating: 4.6,
+    description: 'Modern loft in the heart of Brussels.',
+    bedrooms: 2,
+    goods: ['Wi-Fi', 'Kitchen', 'Washer'],
+    host: { name: 'Pierre Dubois', avatarUrl: 'img/avatar-max.jpg', isPro: false },
+    images: ['img/apartment-01.jpg'],
+    maxAdults: 3,
+  },
+  {
+    id: '6',
+    title: 'Hamburg harbor view',
+    type: 'apartment',
+    price: 200,
+    previewImage: 'img/apartment-02.jpg',
+    city: HAMBURG_CITY,
+    location: { latitude: 53.55032, longitude: 10.00034, zoom: 16 },
+    isFavorite: false,
+    isPremium: false,
+    rating: 4.3,
+    description: 'Beautiful view of the harbor.',
+    bedrooms: 2,
+    goods: ['Wi-Fi', 'Heating'],
+    host: { name: 'Hans Muller', avatarUrl: 'img/avatar-angelina.jpg', isPro: true },
+    images: ['img/apartment-02.jpg'],
+    maxAdults: 4,
+  },
+  {
+    id: '7',
+    title: 'Dusseldorf old town room',
+    type: 'room',
+    price: 70,
+    previewImage: 'img/room.jpg',
+    city: DUSSELDORF_CITY,
+    location: { latitude: 51.230402, longitude: 6.786314, zoom: 16 },
+    isFavorite: false,
+    isPremium: false,
+    rating: 3.8,
+    description: 'Cozy room in the old town.',
+    bedrooms: 1,
+    goods: ['Wi-Fi'],
+    host: { name: 'Klaus Schmidt', avatarUrl: 'img/avatar-max.jpg', isPro: false },
+    images: ['img/room.jpg'],
+    maxAdults: 1,
+  },
 ];
-//   {
-//     id: '4',
-//     title: 'Nice, cozy, warm big bed house',
-//     type: 'house',
-//     price: 180,
-//     previewImage: 'img/apartment-03.jpg',
-//     isFavorite: false,
-//     isPremium: true,
-//     rating: 5.0,
-//     city: 'Paris',
-//     description: 'A spacious house perfect for a family vacation in Paris. Features a private garden and modern amenities.',
-//     bedrooms: 3,
-//     goods: ['Heating', 'Wi-Fi', 'Washer', 'Towels', 'Fridge', 'Washing machine', 'Dishwasher', 'Cable TV', 'Kitchen'],
-//     host: {
-//       name: 'Jean Dupont',
-//       avatarUrl: 'img/avatar-jean.jpg',
-//       isPro: true,
-//     },
-//     images: [
-//       'img/apartment-03.jpg',
-//       'img/house.jpg',
-//       'img/apartment-01.jpg',
-//       'img/apartment-02.jpg',
-//       'img/room.jpg',
-//       'img/house.jpg',
-//     ],
-//     maxAdults: 6, // Max 6 adults
-//   },
-// ];

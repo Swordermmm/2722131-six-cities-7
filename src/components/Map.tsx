@@ -32,19 +32,19 @@ function Map({
   activeOfferId,
   className = 'cities__map',
 }: MapProps) {
-  const mapRef = useRef(null);
+  const mapRef = useRef<HTMLDivElement | null>(null);
   const map = useMap({ mapRef, city });
-  const markerLayerRef = useRef(layerGroup());
+  const markerLayer = useRef(layerGroup()).current;
 
   useEffect(() => {
     if (map) {
-      markerLayerRef.current.addTo(map);
+      markerLayer.addTo(map);
     }
   }, [map]);
 
   useEffect(() => {
     if (map) {
-      markerLayerRef.current.clearLayers();
+      markerLayer.clearLayers();
 
       offers.forEach((offer) => {
         const marker = new Marker(
@@ -59,16 +59,10 @@ function Map({
                 : defaultCustomIcon,
           },
         );
-
-        marker.addTo(markerLayerRef.current);
+        marker.addTo(markerLayer);
       });
-
-      map.setView(
-        [city.location.latitude, city.location.longitude],
-        city.location.zoom,
-      );
     }
-  }, [map, offers, activeOfferId, city]);
+  }, [map, offers, activeOfferId]);
 
   return <section className={className} ref={mapRef}></section>;
 }
