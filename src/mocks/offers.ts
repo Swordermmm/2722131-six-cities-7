@@ -1,5 +1,3 @@
-// src/mocks/offers.ts
-
 export type OfferType = 'apartment' | 'room' | 'house' | 'hotel';
 
 export type Host = {
@@ -8,13 +6,25 @@ export type Host = {
     isPro: boolean;
 };
 
+export type Location = {
+  latitude: number;
+  longitude: number;
+  zoom: number;
+};
+
+export type City = {
+  name: string;
+  location: Location;
+};
+
 export type Offer = {
     id: string;
     title: string;
     type: OfferType;
     price: number;
     rating: number;
-    city: string;
+    city: City;
+    location: Location;
     description: string;
     bedrooms: number;
     goods: string[];
@@ -26,6 +36,11 @@ export type Offer = {
     previewImage: string;
 };
 
+const AMSTERDAM_CITY: City = {
+  name: 'Amsterdam',
+  location: { latitude: 52.37454, longitude: 4.897976, zoom: 12 },
+};
+
 export const offers: Offer[] = [
   {
     id: '1',
@@ -35,8 +50,9 @@ export const offers: Offer[] = [
     previewImage: 'img/apartment-01.jpg',
     isFavorite: false,
     isPremium: true,
-    city: 'Amsterdam',
     rating: 4.8,
+    city: AMSTERDAM_CITY,
+    location: { latitude: 52.3909553943508, longitude: 4.85309666406198, zoom: 16 },
     description: 'A quiet, cozy, and clean apartment in the very center of Amsterdam. Perfect for couples looking for a comfortable stay with easy access to all major attractions.',
     bedrooms: 1,
     goods: ['Wi-Fi', 'Heating', 'Kitchen', 'Cable TV', 'Washer', 'Coffee machine'],
@@ -64,7 +80,8 @@ export const offers: Offer[] = [
     isFavorite: true,
     isPremium: false,
     rating: 3.1,
-    city: 'Cologne',
+    city: AMSTERDAM_CITY,
+    location: { latitude: 52.3609553943508, longitude: 4.85309666406198, zoom: 16 },
     description: 'Peaceful room in a shared apartment near the city center. Great for solo travelers on a budget.',
     bedrooms: 1,
     goods: ['Wi-Fi', 'Heating'],
@@ -89,7 +106,8 @@ export const offers: Offer[] = [
     isFavorite: false,
     isPremium: false,
     rating: 4.5,
-    city: 'Amsterdam',
+    city: AMSTERDAM_CITY,
+    location: { latitude: 52.3909553943508, longitude: 4.929309666406198, zoom: 16 },
     description: 'Stunning views of the canal from this modern and fully equipped apartment. Enjoy your morning coffee by the window.',
     bedrooms: 2,
     goods: ['Heating', 'Wi-Fi', 'Washer', 'Kitchen', 'Coffee machine', 'Dishwasher', 'Towels'],
@@ -105,33 +123,34 @@ export const offers: Offer[] = [
       'img/house.jpg',
     ],
     maxAdults: 4,
-  },
-  {
-    id: '4',
-    title: 'Nice, cozy, warm big bed house',
-    type: 'house',
-    price: 180,
-    previewImage: 'img/apartment-03.jpg',
-    isFavorite: false,
-    isPremium: true,
-    rating: 5.0,
-    city: 'Paris',
-    description: 'A spacious house perfect for a family vacation in Paris. Features a private garden and modern amenities.',
-    bedrooms: 3,
-    goods: ['Heating', 'Wi-Fi', 'Washer', 'Towels', 'Fridge', 'Washing machine', 'Dishwasher', 'Cable TV', 'Kitchen'],
-    host: {
-      name: 'Jean Dupont',
-      avatarUrl: 'img/avatar-jean.jpg',
-      isPro: true,
-    },
-    images: [
-      'img/apartment-03.jpg',
-      'img/house.jpg',
-      'img/apartment-01.jpg',
-      'img/apartment-02.jpg',
-      'img/room.jpg',
-      'img/house.jpg',
-    ],
-    maxAdults: 6, // Max 6 adults
-  },
+  }
 ];
+//   {
+//     id: '4',
+//     title: 'Nice, cozy, warm big bed house',
+//     type: 'house',
+//     price: 180,
+//     previewImage: 'img/apartment-03.jpg',
+//     isFavorite: false,
+//     isPremium: true,
+//     rating: 5.0,
+//     city: 'Paris',
+//     description: 'A spacious house perfect for a family vacation in Paris. Features a private garden and modern amenities.',
+//     bedrooms: 3,
+//     goods: ['Heating', 'Wi-Fi', 'Washer', 'Towels', 'Fridge', 'Washing machine', 'Dishwasher', 'Cable TV', 'Kitchen'],
+//     host: {
+//       name: 'Jean Dupont',
+//       avatarUrl: 'img/avatar-jean.jpg',
+//       isPro: true,
+//     },
+//     images: [
+//       'img/apartment-03.jpg',
+//       'img/house.jpg',
+//       'img/apartment-01.jpg',
+//       'img/apartment-02.jpg',
+//       'img/room.jpg',
+//       'img/house.jpg',
+//     ],
+//     maxAdults: 6, // Max 6 adults
+//   },
+// ];

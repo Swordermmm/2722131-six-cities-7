@@ -7,6 +7,13 @@ type OfferCardProps = {
   onMouseLeave?: () => void;
 };
 
+const OFFER_TYPE_MAP: Record<string, string> = {
+  apartment: 'Apartment',
+  room: 'Room',
+  house: 'House',
+  hotel: 'Hotel',
+};
+
 function OfferCard({
   offer,
   onMouseEnter,
@@ -22,6 +29,7 @@ function OfferCard({
     isFavorite,
     previewImage,
   } = offer;
+
   const ratingWidth = `${Math.round(rating) * 20}%`;
 
   const bookmarkButtonClassName = [
@@ -76,9 +84,9 @@ function OfferCard({
           </div>
         </div>
         <h2 className="place-card__name">
-          <a href="#">{title}</a>
+          <Link to={`/offer/${id}`}>{title}</Link>
         </h2>
-        <p className="place-card__type">{type}</p>
+        <p className="place-card__type">{OFFER_TYPE_MAP[type] || type}</p>
       </div>
     </article>
   );
